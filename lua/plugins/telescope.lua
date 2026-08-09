@@ -3,13 +3,27 @@ vim.pack.add({
   "https://github.com/nvim-lua/plenary.nvim",
 })
 
-vim.keymap.set("n", "<leader>f", function()
-  require("telescope.builtin").find_files()
-end, {
+local telescope = require("telescope.builtin")
+local actions = require("telescope.actions")
+
+vim.keymap.set("n", "<C-f>", telescope.find_files, {
   desc = "Find files",
 })
 
-vim.keymap.set("n", "<leader>g", function()
+require("telescope").setup({
+  defaults = {
+    mappings = {
+      i = {
+        ["<C-f>"] = actions.close,
+      },
+      n = {
+        ["<C-f>"] = actions.close,
+      },
+    },
+  },
+})
+
+vim.keymap.set("n", "<C-g>", function()
   local search_term = vim.fn.input("Grep > ")
   require("telescope.builtin").grep_string({
     search = search_term,
