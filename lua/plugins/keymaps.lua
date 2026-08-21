@@ -12,6 +12,9 @@ vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Go to Right Window" })
 
 vim.keymap.set("i", "<C-j>", "<Esc>", { desc = "Exit Insert Mode" })
 
+-- remove highlight
 vim.keymap.set("n", "<leader>/", ":noh<cr>", { desc = "Exit Insert Mode" })
 
-
+vim.diagnostic.config({
+  virtual_text = true,
+})
