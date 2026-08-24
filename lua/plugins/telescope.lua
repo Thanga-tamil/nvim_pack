@@ -3,6 +3,12 @@ vim.pack.add({
   "https://github.com/nvim-lua/plenary.nvim",
 })
 
+require("telescope").setup({
+  defaults = {
+    file_ignore_patterns = { "node_modules" }
+  }
+})
+
 vim.keymap.set("n", "<leader>f", function()
   require("telescope.builtin").find_files()
 end, {
